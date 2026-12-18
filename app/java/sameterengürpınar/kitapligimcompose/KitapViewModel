@@ -1,0 +1,83 @@
+package com.sameterengurpinar.kitapligimcompose
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+
+class KitapViewModel : ViewModel() {
+
+    val turler = listOf("Roman", "Bilim Kurgu", "Tarih", "Felsefe")
+
+    val kitaplar = mutableStateListOf(
+        Kitap(id = 1, ad = "Suc ve Ceza", yazar = "Fyodor Dostoyevski", tur = "Roman", sayfaSayisi = 687, okunanSayfa = 687, puan = 5),
+        Kitap(id = 2, ad = "Dune", yazar = "Frank Herbert", tur = "Bilim Kurgu", sayfaSayisi = 712, okunanSayfa = 712, puan = 5),
+        Kitap(id = 3, ad = "Sapiens", yazar = "Yuval Noah Harari", tur = "Tarih", sayfaSayisi = 412, okunanSayfa = 150, puan = null),
+        Kitap(id = 4, ad = "1984", yazar = "George Orwell", tur = "Bilim Kurgu", sayfaSayisi = 352, okunanSayfa = 200, puan = null),
+        Kitap(id = 5, ad = "Nutuk", yazar = "Mustafa Kemal Ataturk", tur = "Tarih", sayfaSayisi = 543, okunanSayfa = 0, puan = null),
+        Kitap(id = 6, ad = "Kürk Mantolu Madonna", yazar = "Sabahattin Ali", tur = "Roman", sayfaSayisi = 160, okunanSayfa = 0, puan = null),
+        Kitap(id = 7, ad = "Sofie'nin Dunyasi", yazar = "Jostein Gaarder", tur = "Felsefe", sayfaSayisi = 592, okunanSayfa = 310, puan = null),
+        Kitap(id = 8, ad = "Simyaci", yazar = "Paulo Coelho", tur = "Roman", sayfaSayisi = 184, okunanSayfa = 184, puan = 4)
+    )
+
+    var seciliTur by mutableStateOf<String?>(null) // null = Tümü
+
+    private var sonrakiId = 9
+
+    val gosterilenKitaplar: List<Kitap>
+        get() = if (seciliTur == null) {
+            kitaplar
+        } else {
+            kitaplar.filter { it.tur == seciliTur }
+        }
+
+    fun turSec(tur: String?) {
+        seciliTur = tur
+    }
+
+    fun idIleKitapBul(id: Int): Kitap? {
+        return kitaplar.find { it.id == id }
+    }
+
+    fun kitapEkle(ad: String, yazar: String, tur: String, sayfaSayisi: Int): Int {
+        val yeniId = sonrakiId++
+        val yeniKitap = Kitap(
+            id = yeniId,
+            ad = ad.trim(),
+            yazar = yazar.trim(),
+            tur = tur,
+            sayfaSayisi = sayfaSayisi,
+            okunanSayfa = 0,
+            puan = null
+        )
+        kitaplar.add(yeniKitap)
+        return yeniId
+    }
+
+    fun okunanSayfaGuncelle(id: Int, yeniSayfa: Int) {
+        val sira = kitaplar.indexOfFirst { it.id == id }
+        if (sira != -1) {
+            val eski = kitaplar[sira]
+            val yeniPuan = if (yeniSayfa < eski.sayfaSayisi) null else eski.puan
+            kitaplar[sira] = eski.copy(
+                okunanSayfa = yeniSayfa,
+                puan = yeniPuan
+            )
+        }
+    }
+
+    fun puanVer(id: Int, puan: Int) {
+        val sira = kitaplar.indexOfFirst { it.id == id }
+        if (sira != -1) {
+            val eski = kitaplar[sira]
+            if (eski.okunduMu) {
+                kitaplar[sira] = eski.copy(puan = puan)
+            }
+        }
+    }
+
+    fun kitapSil(id: Int) {
+        kitaplar.removeAll { it.id == id }
+    }
+}
