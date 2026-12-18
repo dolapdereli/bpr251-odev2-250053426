@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">My Library</string>
+    <string name="tumu">All</string>
+    <string name="kitap_ekle">Add Book</string>
+    <string name="bos_liste">No books in this selection.</string>
+    <string name="henuz_baslanmadi">Not started yet</string>
+    <string name="okundu">Read</string>
+    <string name="kitap_bulunamadi">Book not found</string>
+    <string name="guncelle">Update</string>
+    <string name="paylas">Share</string>
+    <string name="sil">Delete</string>
+    <string name="kaydet">Save</string>
+    <string name="geri_don">Back</string>
+</resources>
