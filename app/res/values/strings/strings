@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Kitaplığım</string>
+    <string name="kimlik_satiri">BPR251 Ödev 2 | Samet Eren Gürpınar | 426</string>
+    <string name="tumu">Tümü</string>
+    <string name="kitap_ekle">Kitap Ekle</string>
+    <string name="ozet_satiri">%1$d kitap • %2$d okundu • %3$d sayfa okundu</string>
+    <string name="bos_liste">Bu seçimde kitap yok.</string>
+    <string name="henuz_baslanmadi">Henüz başlanmadı</string>
+    <string name="sayfa_durumu">%1$d / %2$d sayfa (\%\%\%3$d)</string>
+    <string name="okundu">Okundu</string>
+    <string name="kitap_bulunamadi">Kitap bulunamadı</string>
+    <string name="durum_0">Başlamaya ne dersin?</string>
+    <string name="durum_az">Güzel gidiyor</string>
+    <string name="durum_cok">Yarıyı geçtin</string>
+    <string name="durum_tam">Tebrikler, bitirdin!</string>
+    <string name="okunan_sayfa">Okunan Sayfa</string>
+    <string name="guncelle">Güncelle</string>
+    <string name="sayfa_guncelleme_hatasi">0 ile %1$d arasında bir sayı girin.</string>
+    <string name="puan_ver">Puan Ver</string>
+    <string name="paylas">Paylaş</string>
+    <string name="sil">Sil</string>
+    <string name="paylas_mesaji">%1$s - \%2$s</string>
+    <string name="paylas_baslik">Kitabı Paylaş</string>
+    <string name="kitap_adi">Kitap Adı</string>
+    <string name="yazar">Yazar</string>
+    <string name="sayfa_sayisi">Sayfa Sayısı</string>
+    <string name="tur">Tür</string>
+    <string name="kaydet">Kaydet</string>
+    <string name="sayfa_ekle_hatasi">Sayfa sayısı 1 ile 5000 arasında olmalıdır.</string>
+    <string name="geri_don">Geri</string>
+    <string name="detay_baslik">Kitap Detayı</string>
+</resources>
